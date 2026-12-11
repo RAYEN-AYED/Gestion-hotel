@@ -1,0 +1,27 @@
+{
+  "name": "alcove-hotel",
+  "version": "2.0.0",
+  "description": "Alcôve — application de gestion d'hôtel : réservation, chambres en 3D, formules repas, QR codes du restaurant, 4 rôles.",
+  "private": true,
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server.js",
+    "reset": "node --disable-warning=ExperimentalWarning src/seed.js --reset",
+    "test": "node --disable-warning=ExperimentalWarning --test tests/api.test.js",
+    "build": "esbuild frontend/room3d.js --bundle --format=esm --minify --target=es2020 --outfile=public/js/room3d.bundle.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "helmet": "^8.1.0",
+    "qrcode": "^1.5.4",
+    "selfsigned": "^2.4.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.24.2",
+    "three": "^0.187.0"
+  }
+}

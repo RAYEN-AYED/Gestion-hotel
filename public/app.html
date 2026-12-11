@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alcôve — Application</title>
+<meta name="description" content="Alcôve : réservation, chambres en 3D, formules repas, QR codes du restaurant et gestion de l'hôtel.">
+<meta name="theme-color" content="#12100d">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#view">Aller au contenu</a>
+
+<header class="bar" id="bar" hidden>
+  <div class="bar__in">
+    <a class="logo" href="#/" aria-label="Alcôve, accueil de l'application">
+      <span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 50V28a14 14 0 0 1 28 0v22"/><circle cx="32" cy="34" r="4"/></svg></span>
+      <span class="logo__word">Alcôve</span>
+    </a>
+    <nav class="nav" id="nav" aria-label="Navigation de l'application"></nav>
+    <div class="bar__actions">
+      <div class="bell">
+        <button class="iconbtn" id="bellBtn" type="button" aria-label="Notifications" aria-expanded="false" aria-controls="bellPanel">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>
+          <span class="bell__n" id="bellN" hidden>0</span>
+        </button>
+        <div class="bell__panel" id="bellPanel" hidden>
+          <div class="bell__h"><b>Notifications</b><button class="link" type="button" id="notifPerm">Activer sur cet appareil</button></div>
+          <ul class="bell__l" id="bellList"></ul>
+        </div>
+      </div>
+      <button class="iconbtn" id="themeBtn" type="button" aria-label="Changer de thème">
+        <svg class="i-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="i-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      </button>
+      <button class="me" id="meBtn" type="button" aria-label="Mon compte">
+        <span class="av" id="meAv">—</span>
+        <span class="me__t"><b id="meName">—</b><small id="meRole">—</small></span>
+      </button>
+      <button class="iconbtn burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="view" tabindex="-1"></main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+  <div class="modal__back" data-close></div>
+  <div class="modal__box" id="modalBox"></div>
+</div>
+
+<div class="flash" id="flash" role="alertdialog" aria-live="assertive" hidden></div>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

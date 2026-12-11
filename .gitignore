@@ -1,6 +1,6 @@
-__pycache__/
-*.pyc
+node_modules/
+data/
+tests/__pycache__/
+*.log
 .DS_Store
 Thumbs.db
-node_modules/
-.vscode/

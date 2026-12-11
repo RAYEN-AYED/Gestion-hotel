@@ -1,54 +1,63 @@
 # Résultats des tests — Alcôve
 
-- Date : 2026-12-10 10:20
-- Outil : Playwright (Chromium), fichier ouvert en local (`file://`)
-- Formats : desktop 1440×900 et mobile 390×844 (tactile activé)
+- Date : 2026-12-10 16:15
+- Serveur réel (Node.js + SQLite) démarré sur une base de test temporaire
+- Outil : Playwright (Chromium) — desktop 1440×900 et mobile 390×844 (tactile)
 - Contrôles ajoutés à chaque test : aucune erreur console, aucun débordement horizontal
-- **Résultat : 44/44 réussis** (121 s)
+
+## Parcours dans le navigateur (`python tests/test_e2e.py`) : 28/28 réussis (103 s)
 
 | Format | Scénario | Résultat |
 |---|---|---|
-| desktop | Chargement : titre, hôtel 3D, indicateurs, planning, simulateur et chambres affichés | ✅ |
-| desktop | Aucun débordement horizontal sur toute la page | ✅ |
-| desktop | Hôtel 3D : rotation au glisser, choix d'étage, vue éclatée et rotation auto | ✅ |
-| desktop | Hôtel 3D : clic sur un étage de la tour, info-bulle et lien « Gérer l'étage » | ✅ |
-| desktop | Thème clair / sombre mémorisé après rechargement | ✅ |
-| desktop | Navigation : liens d'ancre et menu mobile | ✅ |
-| desktop | Planning : glisser-déposer d'un séjour vers une date et une chambre libres | ✅ |
-| desktop | Planning : chevauchement refusé, le séjour revient à sa place | ✅ |
-| desktop | Planning : étirer un séjour pour ajouter des nuits | ✅ |
-| desktop | Planning : déplacer et prolonger au clavier (flèches, Maj + flèches) | ✅ |
-| desktop | Planning : séjour en cours verrouillé, filtre par étage | ✅ |
-| desktop | Planning : glisser un séjour « à placer » dans une chambre (catégorie vérifiée) | ✅ |
-| desktop | Planning : catégorie inférieure refusée au dépôt | ✅ |
-| desktop | Planning : fiche séjour (arrivée, +1 jour, annulation en deux temps, Échap) | ✅ |
-| desktop | Chambres : état du ménage, assignation, répercussion sur l'hôtel 3D et les compteurs | ✅ |
-| desktop | En direct : indicateurs recalculés, info-bulle de la prévision, fil de la réception | ✅ |
-| desktop | Revenus : curseurs, scénarios prêts à l'emploi, graphique et info-bulles | ✅ |
-| desktop | Réservation : dates, voyageurs, capacité, chambre, options et total | ✅ |
-| desktop | Réservation : messages d'erreur champ par champ | ✅ |
-| desktop | Réservation : demande valide, code de confirmation et séjour ajouté au planning | ✅ |
-| desktop | Sauvegarde : modifications conservées au rechargement, puis réinitialisation | ✅ |
-| desktop | Accessibilité : lien d'évitement, libellés, boutons nommés, langue | ✅ |
-| mobile | Chargement : titre, hôtel 3D, indicateurs, planning, simulateur et chambres affichés | ✅ |
-| mobile | Aucun débordement horizontal sur toute la page | ✅ |
-| mobile | Hôtel 3D : rotation au glisser, choix d'étage, vue éclatée et rotation auto | ✅ |
-| mobile | Hôtel 3D : clic sur un étage de la tour, info-bulle et lien « Gérer l'étage » | ✅ |
-| mobile | Thème clair / sombre mémorisé après rechargement | ✅ |
-| mobile | Navigation : liens d'ancre et menu mobile | ✅ |
-| mobile | Planning : glisser-déposer d'un séjour vers une date et une chambre libres | ✅ |
-| mobile | Planning : chevauchement refusé, le séjour revient à sa place | ✅ |
-| mobile | Planning : étirer un séjour pour ajouter des nuits | ✅ |
-| mobile | Planning : déplacer et prolonger au clavier (flèches, Maj + flèches) | ✅ |
-| mobile | Planning : séjour en cours verrouillé, filtre par étage | ✅ |
-| mobile | Planning : glisser un séjour « à placer » dans une chambre (catégorie vérifiée) | ✅ |
-| mobile | Planning : catégorie inférieure refusée au dépôt | ✅ |
-| mobile | Planning : fiche séjour (arrivée, +1 jour, annulation en deux temps, Échap) | ✅ |
-| mobile | Chambres : état du ménage, assignation, répercussion sur l'hôtel 3D et les compteurs | ✅ |
-| mobile | En direct : indicateurs recalculés, info-bulle de la prévision, fil de la réception | ✅ |
-| mobile | Revenus : curseurs, scénarios prêts à l'emploi, graphique et info-bulles | ✅ |
-| mobile | Réservation : dates, voyageurs, capacité, chambre, options et total | ✅ |
-| mobile | Réservation : messages d'erreur champ par champ | ✅ |
-| mobile | Réservation : demande valide, code de confirmation et séjour ajouté au planning | ✅ |
-| mobile | Sauvegarde : modifications conservées au rechargement, puis réinitialisation | ✅ |
-| mobile | Accessibilité : lien d'évitement, libellés, boutons nommés, langue | ✅ |
+| desktop | Connexion : erreur générique, comptes de démonstration, déconnexion | ✅ |
+| desktop | Client : inscription, portes dorées / bleues, porte occupée refusée avec message | ✅ |
+| desktop | Client : visite photoréaliste 360°, 8 formules, repas différents chaque jour, total exact, réservation | ✅ |
+| desktop | Réception : encaissement — le client est notifié et ses QR codes apparaissent en direct | ✅ |
+| desktop | Restaurant : code valide (vert) supprimé chez le client, réutilisation et faux code (rouge) | ✅ |
+| desktop | Restaurant : lecture du QR code par photo (comme un appareil photo) | ✅ |
+| desktop | Client : repas en plus et prolongation — rien n'est pris en compte avant paiement | ✅ |
+| desktop | Réception : porte rouge (clé non rendue), fiche du client, clé rendue → porte dorée | ✅ |
+| desktop | Gestion des chambres : ajouter un étage, supprimer une chambre, chambre occupée protégée | ✅ |
+| desktop | Comptes : le responsable ne touche pas au directeur, crée, modifie et supprime un compte | ✅ |
+| desktop | Directeur : tableau de bord, tarifs appliqués aux clients, journal | ✅ |
+| desktop | Accès : chaque rôle ne voit que ses écrans (redirection et refus de l'API) | ✅ |
+| desktop | Sécurité : un nom piégé (HTML) s'affiche comme du texte | ✅ |
+| desktop | Accessibilité : langue, lien d'évitement, champs étiquetés, boutons nommés | ✅ |
+| mobile | Connexion : erreur générique, comptes de démonstration, déconnexion | ✅ |
+| mobile | Client : inscription, portes dorées / bleues, porte occupée refusée avec message | ✅ |
+| mobile | Client : visite photoréaliste 360°, 8 formules, repas différents chaque jour, total exact, réservation | ✅ |
+| mobile | Réception : encaissement — le client est notifié et ses QR codes apparaissent en direct | ✅ |
+| mobile | Restaurant : code valide (vert) supprimé chez le client, réutilisation et faux code (rouge) | ✅ |
+| mobile | Restaurant : lecture du QR code par photo (comme un appareil photo) | ✅ |
+| mobile | Client : repas en plus et prolongation — rien n'est pris en compte avant paiement | ✅ |
+| mobile | Réception : porte rouge (clé non rendue), fiche du client, clé rendue → porte dorée | ✅ |
+| mobile | Gestion des chambres : ajouter un étage, supprimer une chambre, chambre occupée protégée | ✅ |
+| mobile | Comptes : le responsable ne touche pas au directeur, crée, modifie et supprime un compte | ✅ |
+| mobile | Directeur : tableau de bord, tarifs appliqués aux clients, journal | ✅ |
+| mobile | Accès : chaque rôle ne voit que ses écrans (redirection et refus de l'API) | ✅ |
+| mobile | Sécurité : un nom piégé (HTML) s'affiche comme du texte | ✅ |
+| mobile | Accessibilité : langue, lien d'évitement, champs étiquetés, boutons nommés | ✅ |
+
+## Tests de l'API et de la sécurité (`npm test`) : 19/19 réussis
+
+| Test | Résultat |
+|---|---|
+| en-têtes de sécurité (CSP, anti-iframe, nosniff) présents | ✅ |
+| anti-CSRF : une requête sans en-tête applicatif ou d'une autre origine est refusée | ✅ |
+| connexion : message générique, cookie HttpOnly SameSite=Strict, verrouillage après 5 erreurs | ✅ |
+| inscription : mot de passe faible refusé, compte créé avec le rôle client uniquement | ✅ |
+| rôles : chacun ne voit que ce qui le concerne | ✅ |
+| comptes : seul un directeur gère les directeurs, il en reste toujours un | ✅ |
+| codes repas : 30 caractères, lettres + chiffres + symboles, jamais répétés | ✅ |
+| réservation : prix recalculé par le serveur, double réservation refusée, client isolé | ✅ |
+| paiement : les QR codes sont créés, un par repas et par jour, tous uniques | ✅ |
+| scan : vert une seule fois, puis rouge ; faux code, autre jour et hors horaires refusés | ✅ |
+| scan simultané du même code : un seul passage accepté | ✅ |
+| temps réel : le client reçoit l'événement « code utilisé » au moment du scan | ✅ |
+| repas en plus : rien sans paiement, rappel, puis QR code après encaissement | ✅ |
+| prolongation non payée : expirée en fin de séjour, comme si rien ne s'était passé ; porte rouge si la clé n'est pas rendue | ✅ |
+| prolongation payée : séjour allongé et nouveaux QR codes | ✅ |
+| notifications aux heures des repas réglés | ✅ |
+| chambres : ajout d'un étage, changement de catégorie, suppression protégée | ✅ |
+| chambres en préparation : invisibles et non réservables jusqu'à leur ouverture | ✅ |
+| entrées malveillantes : JSON invalide, champs trop longs, injection SQL sans effet | ✅ |

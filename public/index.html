@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alcôve — Hôtel cinq étoiles à Sidi Bou Saïd</title>
+<meta name="description" content="Alcôve : choisissez votre porte, visitez la chambre à 360°, composez vos repas jour par jour et entrez au restaurant avec votre QR code.">
+<meta name="theme-color" content="#12100d">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/landing.css">
+<script src="js/theme.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header class="lbar">
+  <div class="lwrap lbar__in">
+    <a class="logo" href="#top" aria-label="Alcôve, haut de page"><span class="logo__mark" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M18 50V28a14 14 0 0 1 28 0v22"/><circle cx="32" cy="34" r="4"/></svg></span><span class="logo__word">Alcôve</span></a>
+    <nav class="lnav" aria-label="Sections"><a href="#parcours">Le parcours</a><a href="#formules">Formules</a><a href="#chambres">Chambres</a><a href="#roles">L'équipe</a></nav>
+    <a class="btn btn--gold btn--sm" href="app">Réserver</a>
+  </div>
+</header>
+
+<main id="main">
+<section class="lhero" id="top">
+  <div class="lhero__sky" aria-hidden="true"><div class="lstars"></div><div class="lmoon"></div></div>
+  <div class="lwrap lhero__in">
+    <div>
+      <p class="eyebrow">Hôtel cinq étoiles · Sidi Bou Saïd</p>
+      <h1>Chaque porte,<br><em>une histoire.</em></h1>
+      <p class="llead">Ouvrez une porte dorée, visitez la chambre à 360°, choisissez vos repas jour par jour et entrez au restaurant avec un QR code à usage unique.</p>
+      <div class="row"><a class="btn btn--gold" href="app">Choisir ma chambre</a><a class="btn btn--ghost" href="#parcours">Comment ça marche</a></div>
+      <p class="lstat"><b id="freeN">—</b> chambres libres ce soir sur <b id="allN">—</b></p>
+    </div>
+    <div class="lfacade"><svg id="facade" viewBox="0 0 440 470" role="img" aria-label="Façade de l'hôtel : chaque fenêtre allumée est une chambre occupée"></svg></div>
+  </div>
+</section>
+
+<section class="lsec" id="parcours">
+  <div class="lwrap">
+    <p class="eyebrow">Le parcours</p><h2>De la porte à la table</h2>
+    <ol class="steps">
+      <li><span class="stepn">1</span><h3>Une porte dorée</h3><p>Chaque étage sur sa ligne, chaque porte avec son numéro. Dorée : libre. Bleue : quelqu'un y séjourne.</p></li>
+      <li><span class="stepn">2</span><h3>La chambre à 360°</h3><p>Une visite photoréaliste : regardez tout autour au doigt, à la souris ou en tournant votre téléphone, et passez de l'entrée au lit puis à la vue sur la mer.</p></li>
+      <li><span class="stepn">3</span><h3>Vos repas, jour par jour</h3><p>Huit formules, du logement seul à la pension complète, différentes chaque jour. Le total se calcule en direct.</p></li>
+      <li><span class="stepn">4</span><h3>Un QR code par repas</h3><p>Après paiement, chaque repas reçoit un code unique de 30 caractères. Scanné à l'entrée, il disparaît de votre téléphone.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="lsec lsec--alt" id="formules">
+  <div class="lwrap">
+    <p class="eyebrow">Formules repas</p><h2>Huit façons de séjourner</h2>
+    <p class="lp">Prix par personne et par jour, en plus de la chambre. Horaires du restaurant indiqués sur chaque QR code.</p>
+    <div class="lplans" id="plans"></div>
+  </div>
+</section>
+
+<section class="lsec" id="chambres">
+  <div class="lwrap">
+    <p class="eyebrow">Chambres</p><h2>Quatre catégories</h2>
+    <div class="ltypes" id="types"></div>
+  </div>
+</section>
+
+<section class="lsec lsec--alt" id="roles">
+  <div class="lwrap">
+    <p class="eyebrow">L'équipe</p><h2>Quatre rôles, chacun son écran</h2>
+    <div class="lroles">
+      <article><span class="role client">Client</span><h3>Réserve et profite</h3><p>Portes, visite 3D, repas jour par jour, repas en plus, prolongation, QR codes et rappels aux heures des repas.</p></article>
+      <article><span class="role responsable">Responsable</span><h3>Encaisse et accueille</h3><p>Portes en trois couleurs (rouge : départ dépassé, clé non rendue), fiche client, paiements, clés, chambres et comptes.</p></article>
+      <article><span class="role gardien">Contrôle restaurant</span><h3>Scanne à l'entrée</h3><p>Caméra ou photo : vert si le repas est valide, rouge si le code est faux, déjà utilisé ou d'un autre jour.</p></article>
+      <article><span class="role directeur">Directeur</span><h3>Voit tout</h3><p>Tableau de bord en direct, encaissements, restaurant, tarifs et horaires, journal de chaque action.</p></article>
+    </div>
+    <div class="lcta"><h2>Prêt à ouvrir une porte ?</h2><a class="btn btn--gold" href="app">Ouvrir l'application</a></div>
+  </div>
+</section>
+</main>
+<footer class="lfoot"><div class="lwrap"><span>Alcôve · Sidi Bou Saïd</span><span class="muted">Projet vitrine — hôtel, clients et chiffres fictifs.</span></div></footer>
+<script src="js/landing.js"></script>
+</body>
+</html>
